@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RMEON · Powering the next eon</title>
+<meta name="description" content="RMEON is a global energy holding. Trading the molecules the world runs on today. Building the infrastructure of tomorrow. Headquartered in the United States, operating across Central Asia and the Middle East." />
+<meta name="theme-color" content="#07080a" />
+<meta property="og:title" content="RMEON · Powering the next eon" />
+<meta property="og:description" content="A global energy holding. From Tashkent to Dubai to the United States." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://rmeon.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================
+     RMEON · GLOBAL ENERGY HOLDING
+     Dual-tone palette: amber (present) × cyan (future)
+     ===================================================== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    /* Backgrounds */
+    --bg: #07080a;
+    --bg-warm: #0a0805;
+    --surface: #0e1014;
+    --surface-warm: #14110b;
+    --surface-elev: #131620;
+    --line: #1c2030;
+    --line-warm: #2a2620;
+
+    /* Text */
+    --text: #f5f5f7;
+    --text-warm: #f5e8d4;
+    --text-dim: #8a8d99;
+    --text-warm-dim: #a89880;
+    --text-faint: #555866;
+    --text-warm-faint: #6e604e;
+
+    /* Accents — present (amber) */
+    --amber: #d4a574;
+    --amber-deep: #b87333;
+    --amber-glow: #e8c4a0;
+    --amber-soft: rgba(212, 165, 116, 0.12);
+    --amber-line: rgba(212, 165, 116, 0.25);
+
+    /* Accents — future (cyan) */
+    --cyan: #00d4ff;
+    --cyan-deep: #0080a8;
+    --cyan-glow: #66e8ff;
+    --cyan-soft: rgba(0, 212, 255, 0.12);
+    --cyan-line: rgba(0, 212, 255, 0.25);
+  }
+
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--amber); color: var(--bg); }
+
+  /* Body ambient gradient */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(212, 165, 116, 0.06), transparent 70%),
+      radial-gradient(ellipse 60% 30% at 100% 100%, rgba(0, 212, 255, 0.04), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Section container */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+  section { position: relative; z-index: 1; }
+
+  /* =====================================================
+     NAV
+     ===================================================== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    background: rgba(7, 8, 10, 0.0);
+    border-bottom: 1px solid transparent;
+    transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  }
+  nav.scrolled {
+    background: rgba(7, 8, 10, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.05em;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .nav-logo .o-disc {
+    display: inline-block;
+    width: 1em; height: 1em;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--amber-glow) 0%, var(--amber-deep) 50%, #1a1208 50.5%, var(--bg-warm) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,224,180,0.2), 0 0 12px rgba(212,165,116,0.4);
+    position: relative;
+    margin: 0 0.01em;
+    flex-shrink: 0;
+  }
+  .nav-logo .o-disc::after {
+    content: '';
+    position: absolute;
+    top: 49%; left: 0; right: 0;
+    height: 1.5px;
+    background: var(--amber-glow);
+    box-shadow: 0 0 4px var(--amber);
+  }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 10px 20px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: all 0.2s ease;
+  }
+  .nav-cta:hover { background: var(--amber); color: var(--bg); border-color: var(--amber); }
+
+  /* =====================================================
+     HERO
+     ===================================================== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 80%, rgba(212, 165, 116, 0.10), transparent 70%),
+      radial-gradient(ellipse 80% 30% at 50% 0%, rgba(212, 165, 116, 0.06), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--amber);
+  }
+  .hero-wordmark {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    font-size: clamp(72px, 14vw, 200px);
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+  .hero-wordmark .o-disc {
+    display: inline-block;
+    width: 1em; height: 1em;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--amber-glow) 0%, var(--amber-deep) 50%, #1a1208 50.5%, var(--bg-warm) 100%);
+    box-shadow: inset 0 0 0 2px rgba(255,224,180,0.2), 0 0 60px rgba(212,165,116,0.4), 0 0 120px rgba(184,115,51,0.2);
+    position: relative;
+    margin: 0 0.01em;
+    flex-shrink: 0;
+  }
+  .hero-wordmark .o-disc::after {
+    content: '';
+    position: absolute;
+    top: 49%; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--amber-glow), transparent);
+    box-shadow: 0 0 12px var(--amber);
+  }
+  .hero h1 {
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 4.5vw, 56px);
+    line-height: 1.1;
+    max-width: 820px;
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .hero h1 em { font-style: normal; color: var(--amber); }
+  .hero-sub {
+    color: var(--text-dim);
+    font-size: 18px;
+    max-width: 640px;
+    line-height: 1.65;
+    margin-bottom: 56px;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 80px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    color: var(--bg);
+    background: var(--amber);
+    border-color: var(--amber);
+  }
+  .btn-primary:hover { background: var(--amber-glow); border-color: var(--amber-glow); transform: translateY(-1px); }
+  .btn-secondary {
+    color: var(--text);
+    background: transparent;
+    border-color: var(--line);
+  }
+  .btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+  .btn-future.btn-primary { background: var(--cyan); border-color: var(--cyan); color: var(--bg); }
+  .btn-future.btn-primary:hover { background: var(--cyan-glow); border-color: var(--cyan-glow); }
+  .btn-future.btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Live commodity ticker */
+  .ticker {
+    display: flex;
+    gap: 0;
+    padding: 20px 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(14, 16, 20, 0.6);
+    backdrop-filter: blur(20px);
+    max-width: 720px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .ticker-item {
+    flex: 1;
+    padding: 0 16px;
+    border-right: 1px solid var(--line);
+  }
+  .ticker-item:last-child { border-right: none; }
+  .ticker-label {
+    color: var(--text-faint);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    margin-bottom: 6px;
+  }
+  .ticker-value {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .ticker-delta { color: var(--amber); font-size: 11px; margin-left: 6px; }
+  .ticker-delta.down { color: #ff6b6b; }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--text-faint);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-transform: uppercase;
+  }
+  .scroll-cue::after {
+    content: '';
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; height: 32px; }
+    50% { opacity: 1; height: 48px; }
+  }
+
+  /* =====================================================
+     SECTION SCAFFOLDING
+     ===================================================== */
+  .section { padding: 140px 0; position: relative; }
+  .section-warm { background: var(--bg-warm); }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--amber);
+  }
+  .section-eyebrow.future { color: var(--cyan); }
+  .section-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: currentColor;
+  }
+  .section-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 6vw, 80px);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin-bottom: 32px;
+    max-width: 900px;
+  }
+  .section-title em { font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 500; color: var(--amber); }
+  .section-title.future em { color: var(--cyan); }
+  .section-sub {
+    color: var(--text-dim);
+    font-size: 19px;
+    line-height: 1.65;
+    max-width: 720px;
+    margin-bottom: 80px;
+  }
+  .section-sub strong { color: var(--text); font-weight: 500; }
+
+  /* =====================================================
+     MANIFESTO SECTION
+     ===================================================== */
+  .manifesto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .manifesto-quote {
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.25;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .manifesto-quote em { font-style: normal; color: var(--amber); }
+  .manifesto-quote .accent { color: var(--cyan); }
+  .manifesto-body { color: var(--text-dim); font-size: 16px; line-height: 1.8; }
+  .manifesto-body p { margin-bottom: 20px; }
+  .manifesto-body strong { color: var(--text); font-weight: 500; }
+  .manifesto-body .term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+  }
+
+  /* Timeline */
+  .timeline {
+    margin-top: 100px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--amber) 0%, var(--amber) 60%, var(--cyan) 100%);
+    opacity: 0.4;
+    transform: translateY(-0.5px);
+  }
+  .tl-point {
+    text-align: center;
+    position: relative;
+    padding: 24px 8px;
+  }
+  .tl-point::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--amber);
+  }
+  .tl-point.future::before { border-color: var(--cyan); }
+  .tl-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .tl-point.future .tl-year { color: var(--cyan); }
+  .tl-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+  .tl-point:nth-child(odd) { padding-top: 0; padding-bottom: 80px; }
+  .tl-point:nth-child(odd)::before { top: calc(100% - 16px); }
+  .tl-point:nth-child(odd) .tl-year { margin-top: 0; }
+
+  /* =====================================================
+     WHAT WE DO — Pillars with SVG illustrations
+     ===================================================== */
+  .pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--line-warm);
+    border: 1px solid var(--line-warm);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .pillar {
+    background: var(--bg-warm);
+    padding: 60px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+    transition: background 0.3s ease;
+  }
+  .pillar:hover { background: var(--surface-warm); }
+  .pillar:nth-child(even) { grid-template-columns: 1.2fr 1fr; }
+  .pillar:nth-child(even) .pillar-text { order: 2; }
+  .pillar:nth-child(even) .pillar-visual { order: 1; }
+  .pillar-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .pillar-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 38px;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    color: var(--text-warm);
+    line-height: 1.1;
+  }
+  .pillar-body { color: var(--text-warm-dim); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
+  .pillar-meta {
+    display: flex;
+    gap: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-warm);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-warm-dim);
+    letter-spacing: 0.1em;
+    flex-wrap: wrap;
+  }
+  .pillar-meta strong { color: var(--text-warm); font-weight: 600; }
+  .pillar-visual {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #14110b 0%, #1a1208 100%);
+    border: 1px solid var(--line-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    overflow: hidden;
+    position: relative;
+  }
+  .pillar-visual svg { width: 100%; height: 100%; }
+
+  /* =====================================================
+     GLOBAL PRESENCE
+     ===================================================== */
+  .presence-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .globe-wrap {
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+  }
+  .globe-wrap svg { width: 100%; height: 100%; }
+  .offices {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--line-warm);
+    border: 1px solid var(--line-warm);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .office {
+    background: var(--bg-warm);
+    padding: 32px;
+    transition: background 0.3s ease;
+  }
+  .office:hover { background: var(--surface-warm); }
+  .office-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .office-city {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    color: var(--text-warm);
+  }
+  .office-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .office-coords {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-warm-dim);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .office-desc { color: var(--text-warm-dim); font-size: 14px; line-height: 1.6; }
+
+  /* =====================================================
+     TRANSITION SECTION (CYAN)
+     ===================================================== */
+  .transition-section {
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+  .transition-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 30%, rgba(0, 212, 255, 0.08), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 70%, rgba(168, 85, 247, 0.05), transparent 70%);
+    pointer-events: none;
+  }
+  .transition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .transition-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .stat-block {
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 40px;
+    align-items: baseline;
+  }
+  .stat-block:last-child { border-bottom: 1px solid var(--line); padding-bottom: 32px; }
+  .stat-num {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 64px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--cyan);
+  }
+  .stat-num .unit { font-size: 24px; color: var(--text-dim); font-weight: 600; margin-left: 4px; }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  .stat-desc { color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+
+  /* =====================================================
+     LEADERSHIP
+     ===================================================== */
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-bottom: 64px;
+  }
+  .leader-card {
+    padding: 48px;
+    border: 1px solid var(--line-warm);
+    border-radius: 20px;
+    background: var(--surface-warm);
+    transition: border-color 0.3s ease;
+  }
+  .leader-card:hover { border-color: var(--amber-line); }
+  .leader-avatar {
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--amber-glow) 0%, var(--amber-deep) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 800;
+    font-size: 36px;
+    color: var(--bg);
+    margin-bottom: 24px;
+  }
+  .leader-name {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 4px;
+    color: var(--text-warm);
+  }
+  .leader-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .leader-bio { color: var(--text-warm-dim); font-size: 14px; line-height: 1.65; }
+
+  /* =====================================================
+     PRESS
+     ===================================================== */
+  .press-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .press-card {
+    padding: 32px;
+    border: 1px solid var(--line-warm);
+    border-radius: 16px;
+    background: var(--bg-warm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .press-card:hover { border-color: var(--amber-line); transform: translateY(-2px); }
+  .press-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .press-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    color: var(--text-warm);
+  }
+  .press-excerpt { color: var(--text-warm-dim); font-size: 13px; line-height: 1.6; }
+
+  /* =====================================================
+     CAREERS
+     ===================================================== */
+  .careers {
+    padding: 80px 0;
+    text-align: center;
+  }
+  .careers .section-title { margin: 0 auto 24px; }
+  .careers .section-sub { margin: 0 auto 40px; }
+  .careers-tags {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .career-tag {
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+  .career-tag:hover { color: var(--amber); border-color: var(--amber-line); }
+
+  /* =====================================================
+     CONTACT
+     ===================================================== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  .contact-card {
+    padding: 40px;
+    border: 1px solid var(--line-warm);
+    border-radius: 20px;
+    background: var(--surface-warm);
+  }
+  .contact-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--text-warm);
+  }
+  .contact-card .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .contact-card .desc { color: var(--text-warm-dim); font-size: 14px; line-height: 1.65; margin-bottom: 24px; }
+  .contact-link {
+    color: var(--amber);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--amber-line);
+    padding-bottom: 4px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .contact-link:hover { color: var(--amber-glow); border-color: var(--amber); }
+
+  /* =====================================================
+     FOOTER
+     ===================================================== */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 80px 0 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 64px;
+    margin-bottom: 64px;
+  }
+  .footer-brand .nav-logo { font-size: 32px; margin-bottom: 24px; }
+  .footer-brand p { color: var(--text-dim); font-size: 14px; line-height: 1.65; max-width: 360px; }
+  .footer-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col a { color: var(--text-dim); text-decoration: none; font-size: 14px; transition: color 0.2s ease; }
+  .footer-col a:hover { color: var(--amber); }
+  .footer-bottom {
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+  }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .container, .nav-inner { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 0 60px; }
+    .section { padding: 80px 0; }
+    .hero h1 { font-size: 28px; }
+    .hero-sub { font-size: 16px; }
+    .manifesto-grid, .presence-grid, .transition-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .pillar { grid-template-columns: 1fr; padding: 40px 28px; gap: 32px; }
+    .pillar:nth-child(even) .pillar-text { order: 1; }
+    .pillar:nth-child(even) .pillar-visual { order: 2; }
+    .leadership-grid { grid-template-columns: 1fr; }
+    .press-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .timeline { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .timeline::before { display: none; }
+    .ticker { flex-wrap: wrap; gap: 16px; }
+    .ticker-item { flex: 1 1 40%; border-right: none; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================
+     NAV
+     ============================ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span>RME</span>
+      <span class="o-disc"></span>
+      <span>N</span>
+    </a>
+    <div class="nav-links">
+      <a href="#vision">Vision</a>
+      <a href="#what-we-do">What we do</a>
+      <a href="#presence">Presence</a>
+      <a href="#transition">Transition</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#press">Press</a>
+    </div>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<!-- ============================
+     HERO
+     ============================ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-eyebrow">Global Energy Holding · Est. MMXXVI</div>
+    <div class="hero-wordmark">
+      <span>RME</span>
+      <span class="o-disc"></span>
+      <span>N</span>
+    </div>
+    <h1>
+      Powering the next <em>eon</em>.<br>
+      The molecules of today. The infrastructure of tomorrow.
+    </h1>
+    <p class="hero-sub">
+      RMEON is a <strong>global energy company</strong> trading the hydrocarbons the world runs on today — and building the renewables infrastructure of tomorrow. Headquartered in the United States. Operating across Central Asia, the Middle East, and the Atlantic.
+    </p>
+    <div class="hero-actions">
+      <a href="#vision" class="btn btn-primary">Read the manifesto →</a>
+      <a href="#contact" class="btn btn-secondary">Investor relations</a>
+    </div>
+
+    <div class="ticker">
+      <div class="ticker-item">
+        <div class="ticker-label">BRENT</div>
+        <div class="ticker-value">$87.42 <span class="ticker-delta">+0.84</span></div>
+      </div>
+      <div class="ticker-item">
+        <div class="ticker-label">WTI</div>
+        <div class="ticker-value">$83.16 <span class="ticker-delta">+0.62</span></div>
+      </div>
+      <div class="ticker-item">
+        <div class="ticker-label">HENRY HUB</div>
+        <div class="ticker-value">$2.94 <span class="ticker-delta down">−0.05</span></div>
+      </div>
+      <div class="ticker-item">
+        <div class="ticker-label">CARBON / EUR</div>
+        <div class="ticker-value">€71.30 <span class="ticker-delta">+1.20</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- ============================
+     MANIFESTO / VISION
+     ============================ -->
+<section class="section section-warm" id="vision">
+  <div class="container">
+    <div class="section-eyebrow">The Vision</div>
+    <h2 class="section-title">An <em>eon</em> is an age. We're building one.</h2>
+
+    <div class="manifesto-grid">
+      <div class="manifesto-quote reveal">
+        "RMEON is the <em>R · M · eon</em> — the age of two founders who decided that the next century of energy would be traded, transported, and transformed by a company that started where the molecules came from, and ends where the <span class="accent">electrons</span> are going."
+      </div>
+      <div class="manifesto-body reveal">
+        <p>The name itself is the manifesto. <span class="term">R</span> and <span class="term">M</span> are the founders' initials. <span class="term">EON</span> is what we are building — an indefinitely long period of time, an <em>age</em>.</p>
+        <p>We are a <strong>global energy holding</strong>, US-headquartered, with operations across Central Asia, the Middle East, and the world's shipping lanes. We trade physical crude, refined products, and natural gas. We own storage, fleet, and retail distribution. We are building the next generation of renewable infrastructure with the capital generated by today's hydrocarbon markets.</p>
+        <p>We don't believe the energy transition is a binary. The molecules we trade fund the electrons we build. The discipline of the present pays for the ambition of the future.</p>
+        <p>This is the eon of RMEON. <strong>Welcome.</strong></p>
+      </div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-point">
+        <div class="tl-year">2026</div>
+        <div class="tl-label">Founding · Trading desk live</div>
+      </div>
+      <div class="tl-point">
+        <div class="tl-year">2028</div>
+        <div class="tl-label">Storage + fleet at scale</div>
+      </div>
+      <div class="tl-point">
+        <div class="tl-year">2030</div>
+        <div class="tl-label">Retail distribution network</div>
+      </div>
+      <div class="tl-point future">
+        <div class="tl-year">2035</div>
+        <div class="tl-label">First renewables assets online</div>
+      </div>
+      <div class="tl-point future">
+        <div class="tl-year">2050</div>
+        <div class="tl-label">Full transition portfolio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     WHAT WE DO
+     ============================ -->
+<section class="section" id="what-we-do">
+  <div class="container">
+    <div class="section-eyebrow">What we do</div>
+    <h2 class="section-title">Four pillars. <em>One holding.</em></h2>
+    <p class="section-sub">
+      RMEON is vertically integrated by design. The trading desk sees the same molecules the fleet moves, that the terminals store, that the stations sell. <strong>Every link in the chain is owned, watched, and optimized in-house.</strong>
+    </p>
+
+    <div class="pillars reveal">
+
+      <!-- PILLAR 1: TRADING -->
+      <article class="pillar">
+        <div class="pillar-text">
+          <div class="pillar-eyebrow">01 · Trading</div>
+          <h3 class="pillar-title">Physical commodity trading across hydrocarbons.</h3>
+          <p class="pillar-body">RMEON's trading desk operates 24/5 across crude oil, refined products (gasoline, diesel, jet fuel), and natural gas. We move physical cargoes between origin and demand, hedge with the deepest paper markets, and clear settlements through tier-one banking relationships. Our trading book is the engine that funds everything else.</p>
+          <div class="pillar-meta">
+            <span><strong>Crude</strong> · Brent · WTI · Urals</span>
+            <span><strong>Products</strong> · Diesel · Jet · Gasoline</span>
+            <span><strong>Gas</strong> · LNG · Pipeline</span>
+          </div>
+        </div>
+        <div class="pillar-visual">
+          <!-- Trading desk / chart abstraction -->
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d4a574" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#d4a574" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid -->
+            <g stroke="#2a2620" stroke-width="0.5">
+              <line x1="0" y1="60" x2="400" y2="60"/>
+              <line x1="0" y1="120" x2="400" y2="120"/>
+              <line x1="0" y1="180" x2="400" y2="180"/>
+            </g>
+            <!-- Area fill under line -->
+            <path d="M 0 180 L 30 140 L 60 160 L 90 100 L 120 130 L 150 90 L 180 110 L 210 70 L 240 80 L 270 50 L 300 75 L 330 40 L 360 55 L 400 35 L 400 240 L 0 240 Z" fill="url(#chartGrad)"/>
+            <!-- Price line -->
+            <path d="M 0 180 L 30 140 L 60 160 L 90 100 L 120 130 L 150 90 L 180 110 L 210 70 L 240 80 L 270 50 L 300 75 L 330 40 L 360 55 L 400 35"
+                  fill="none" stroke="#d4a574" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Active point -->
+            <circle cx="400" cy="35" r="6" fill="#d4a574"/>
+            <circle cx="400" cy="35" r="12" fill="#d4a574" opacity="0.25"/>
+            <!-- Price ticks (right side) -->
+            <text x="385" y="65" font-family="JetBrains Mono" font-size="9" fill="#a89880" text-anchor="end">90.00</text>
+            <text x="385" y="125" font-family="JetBrains Mono" font-size="9" fill="#a89880" text-anchor="end">85.00</text>
+            <text x="385" y="185" font-family="JetBrains Mono" font-size="9" fill="#a89880" text-anchor="end">80.00</text>
+            <!-- Top label -->
+            <text x="16" y="24" font-family="JetBrains Mono" font-size="10" fill="#d4a574" letter-spacing="1.5">BRENT · DEC '26</text>
+            <text x="16" y="40" font-family="Manrope" font-size="18" font-weight="700" fill="#f5e8d4">$87.42</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- PILLAR 2: STORAGE -->
+      <article class="pillar">
+        <div class="pillar-text">
+          <div class="pillar-eyebrow">02 · Storage & Terminals</div>
+          <h3 class="pillar-title">Strategic storage. Where the molecules wait.</h3>
+          <p class="pillar-body">Tank farms across Central Asia, Gulf coast terminals, and inland depots. Crude, refined products, and LPG storage at scale. Storage is more than capacity — it's optionality. The ability to hold a cargo, wait for the right price, and move when the curve flips contango. Our terminals are the chess pieces of our trading book.</p>
+          <div class="pillar-meta">
+            <span><strong>Capacity</strong> · 2.4M bbl committed</span>
+            <span><strong>Sites</strong> · 6 active</span>
+            <span><strong>Modes</strong> · Pipeline · Truck · Rail</span>
+          </div>
+        </div>
+        <div class="pillar-visual">
+          <!-- Storage tank farm -->
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ground line -->
+            <line x1="0" y1="200" x2="400" y2="200" stroke="#2a2620" stroke-width="1"/>
+            <!-- Tank 1 (large) -->
+            <g>
+              <ellipse cx="100" cy="90" rx="56" ry="14" fill="none" stroke="#d4a574" stroke-width="1.5"/>
+              <path d="M 44 90 L 44 200 L 156 200 L 156 90" fill="#14110b" stroke="#d4a574" stroke-width="1.5"/>
+              <ellipse cx="100" cy="200" rx="56" ry="6" fill="#14110b" stroke="#d4a574" stroke-width="0.75" opacity="0.5"/>
+              <!-- Banding -->
+              <line x1="44" y1="130" x2="156" y2="130" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+              <line x1="44" y1="170" x2="156" y2="170" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+              <!-- Label -->
+              <text x="100" y="160" font-family="Manrope" font-weight="800" font-size="11" fill="#d4a574" text-anchor="middle" letter-spacing="2">RMEON</text>
+              <!-- Catwalk -->
+              <line x1="44" y1="90" x2="20" y2="90" stroke="#d4a574" stroke-width="1"/>
+              <line x1="20" y1="90" x2="20" y2="200" stroke="#d4a574" stroke-width="0.5" stroke-dasharray="2 2"/>
+            </g>
+            <!-- Tank 2 (medium) -->
+            <g transform="translate(180, 30)">
+              <ellipse cx="60" cy="80" rx="40" ry="10" fill="none" stroke="#d4a574" stroke-width="1.5"/>
+              <path d="M 20 80 L 20 170 L 100 170 L 100 80" fill="#14110b" stroke="#d4a574" stroke-width="1.5"/>
+              <line x1="20" y1="115" x2="100" y2="115" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+              <line x1="20" y1="145" x2="100" y2="145" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+            </g>
+            <!-- Tank 3 (small) -->
+            <g transform="translate(310, 60)">
+              <ellipse cx="40" cy="60" rx="28" ry="8" fill="none" stroke="#d4a574" stroke-width="1.5"/>
+              <path d="M 12 60 L 12 140 L 68 140 L 68 60" fill="#14110b" stroke="#d4a574" stroke-width="1.5"/>
+              <line x1="12" y1="90" x2="68" y2="90" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+              <line x1="12" y1="115" x2="68" y2="115" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+            </g>
+            <!-- Pipework connecting -->
+            <path d="M 156 180 L 200 180 L 200 195 L 310 195" fill="none" stroke="#d4a574" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="200" cy="180" r="2" fill="#d4a574"/>
+            <circle cx="310" cy="195" r="2" fill="#d4a574"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- PILLAR 3: DISTRIBUTION (GAS STATIONS) -->
+      <article class="pillar">
+        <div class="pillar-text">
+          <div class="pillar-eyebrow">03 · Distribution</div>
+          <h3 class="pillar-title">From terminal to tank. Retail and wholesale.</h3>
+          <p class="pillar-body">Branded retail under the RMEON banner — full-service forecourts with fuel, convenience, and EV charging built in from day one. Wholesale supply contracts to industrial buyers, airlines, and shipping companies. Every gallon we sell at retail is a molecule we traded ourselves.</p>
+          <div class="pillar-meta">
+            <span><strong>Network</strong> · 200+ sites by 2030</span>
+            <span><strong>EV</strong> · Built-in from day one</span>
+            <span><strong>Wholesale</strong> · B2B contracts</span>
+          </div>
+        </div>
+        <div class="pillar-visual">
+          <!-- Gas station illustration -->
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ground -->
+            <line x1="0" y1="210" x2="400" y2="210" stroke="#2a2620" stroke-width="1"/>
+            <!-- Canopy roof -->
+            <rect x="60" y="70" width="280" height="30" fill="#14110b" stroke="#d4a574" stroke-width="1.5"/>
+            <!-- Canopy underside light -->
+            <rect x="64" y="98" width="272" height="3" fill="#d4a574" opacity="0.35"/>
+            <!-- RMEON sign on canopy -->
+            <rect x="160" y="45" width="80" height="22" fill="#14110b" stroke="#d4a574" stroke-width="1"/>
+            <text x="200" y="61" font-family="Manrope" font-weight="800" font-size="12" fill="#d4a574" text-anchor="middle" letter-spacing="1.5">RMEON</text>
+            <!-- Support columns -->
+            <rect x="70" y="100" width="8" height="110" fill="#14110b" stroke="#d4a574" stroke-width="1"/>
+            <rect x="322" y="100" width="8" height="110" fill="#14110b" stroke="#d4a574" stroke-width="1"/>
+            <!-- Pumps -->
+            <g transform="translate(130, 130)">
+              <rect x="0" y="0" width="22" height="80" fill="#14110b" stroke="#d4a574" stroke-width="1.5"/>
+              <rect x="3" y="6" width="16" height="20" fill="#d4a574" opacity="0.25"/>
+              <line x1="22" y1="20" x2="40" y2="20" stroke="#d4a574" stroke-width="1"/>
+              <circle cx="42" cy="20" r="2" fill="#d4a574"/>
+            </g>
+            <g transform="translate(230, 130)">
+              <rect x="0" y="0" width="22" height="80" fill="#14110b" stroke="#d4a574" stroke-width="1.5"/>
+              <rect x="3" y="6" width="16" height="20" fill="#d4a574" opacity="0.25"/>
+              <line x1="0" y1="20" x2="-18" y2="20" stroke="#d4a574" stroke-width="1"/>
+              <circle cx="-20" cy="20" r="2" fill="#d4a574"/>
+            </g>
+            <!-- Pylon (price sign on right) -->
+            <g transform="translate(360, 130)">
+              <rect x="0" y="0" width="3" height="80" fill="#d4a574"/>
+              <rect x="-15" y="-10" width="30" height="36" fill="#14110b" stroke="#d4a574" stroke-width="1"/>
+              <text x="0" y="6" font-family="JetBrains Mono" font-weight="600" font-size="6" fill="#d4a574" text-anchor="middle">RMEON</text>
+              <text x="0" y="16" font-family="JetBrains Mono" font-weight="600" font-size="7" fill="#e8c4a0" text-anchor="middle">3.42</text>
+              <text x="0" y="23" font-family="JetBrains Mono" font-weight="600" font-size="5" fill="#a89880" text-anchor="middle">PREM</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- PILLAR 4: FLEET (TRUCKS + SHIPS) -->
+      <article class="pillar">
+        <div class="pillar-text">
+          <div class="pillar-eyebrow">04 · Fleet</div>
+          <h3 class="pillar-title">Owned transport — road, rail, and sea.</h3>
+          <p class="pillar-body">Owning our fleet is owning our timing. Tanker trucks for last-mile delivery and inland movement. Rail leases for cross-continental flows. Mid-range product tankers for Atlantic and Mediterranean routes, sized for arbitrage windows that the supermajors are too big to chase. Every vessel and rig branded RMEON.</p>
+          <div class="pillar-meta">
+            <span><strong>Trucks</strong> · 120+ rigs</span>
+            <span><strong>Vessels</strong> · 14 chartered, 4 owned</span>
+            <span><strong>Routes</strong> · ARA · Med · Black Sea · Gulf</span>
+          </div>
+        </div>
+        <div class="pillar-visual">
+          <!-- Truck + ship combined -->
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- TOP: Tanker truck -->
+            <g transform="translate(0, 0)">
+              <!-- Cab -->
+              <path d="M 30 80 L 30 50 L 50 50 L 65 35 L 90 35 L 90 80 Z" fill="#14110b" stroke="#d4a574" stroke-width="1.25"/>
+              <!-- Cab window -->
+              <path d="M 54 52 L 65 38 L 86 38 L 86 52 Z" fill="#d4a574" opacity="0.3"/>
+              <!-- Trailer connector -->
+              <rect x="90" y="60" width="14" height="6" fill="#14110b" stroke="#d4a574" stroke-width="1"/>
+              <!-- Tank trailer -->
+              <ellipse cx="220" cy="55" rx="115" ry="22" fill="#14110b" stroke="#d4a574" stroke-width="1.25"/>
+              <rect x="105" y="55" width="230" height="25" fill="#14110b"/>
+              <path d="M 105 55 L 105 80 L 335 80 L 335 55" fill="none" stroke="#d4a574" stroke-width="1.25"/>
+              <ellipse cx="105" cy="55" rx="6" ry="22" fill="none" stroke="#d4a574" stroke-width="0.75" opacity="0.6"/>
+              <!-- RMEON on tank -->
+              <text x="220" y="62" font-family="Manrope" font-weight="800" font-size="16" fill="#d4a574" text-anchor="middle" letter-spacing="2">RMEON</text>
+              <!-- Wheels -->
+              <circle cx="55" cy="90" r="10" fill="#0a0805" stroke="#d4a574" stroke-width="1"/>
+              <circle cx="80" cy="90" r="10" fill="#0a0805" stroke="#d4a574" stroke-width="1"/>
+              <circle cx="170" cy="90" r="10" fill="#0a0805" stroke="#d4a574" stroke-width="1"/>
+              <circle cx="195" cy="90" r="10" fill="#0a0805" stroke="#d4a574" stroke-width="1"/>
+              <circle cx="280" cy="90" r="10" fill="#0a0805" stroke="#d4a574" stroke-width="1"/>
+              <circle cx="305" cy="90" r="10" fill="#0a0805" stroke="#d4a574" stroke-width="1"/>
+              <line x1="20" y1="103" x2="335" y2="103" stroke="#d4a574" stroke-width="0.5" opacity="0.4"/>
+            </g>
+
+            <!-- BOTTOM: Oil tanker ship -->
+            <g transform="translate(0, 130)">
+              <!-- Water line -->
+              <line x1="0" y1="80" x2="400" y2="80" stroke="#0080a8" stroke-width="1" opacity="0.5"/>
+              <line x1="0" y1="84" x2="400" y2="84" stroke="#0080a8" stroke-width="0.5" opacity="0.3" stroke-dasharray="6 6"/>
+              <!-- Hull -->
+              <path d="M 30 50 L 30 75 L 340 75 L 360 50 Z" fill="#14110b" stroke="#d4a574" stroke-width="1.25"/>
+              <!-- Hull waterline stripe -->
+              <line x1="30" y1="68" x2="345" y2="68" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+              <!-- Deck details (cargo manifolds) -->
+              <g>
+                <rect x="60" y="42" width="14" height="8" fill="#14110b" stroke="#d4a574" stroke-width="0.5"/>
+                <rect x="90" y="42" width="14" height="8" fill="#14110b" stroke="#d4a574" stroke-width="0.5"/>
+                <rect x="120" y="42" width="14" height="8" fill="#14110b" stroke="#d4a574" stroke-width="0.5"/>
+                <rect x="150" y="42" width="14" height="8" fill="#14110b" stroke="#d4a574" stroke-width="0.5"/>
+                <rect x="180" y="42" width="14" height="8" fill="#14110b" stroke="#d4a574" stroke-width="0.5"/>
+                <rect x="210" y="42" width="14" height="8" fill="#14110b" stroke="#d4a574" stroke-width="0.5"/>
+                <rect x="240" y="42" width="14" height="8" fill="#14110b" stroke="#d4a574" stroke-width="0.5"/>
+              </g>
+              <!-- Pipe along deck -->
+              <line x1="60" y1="38" x2="260" y2="38" stroke="#d4a574" stroke-width="0.75" opacity="0.6"/>
+              <!-- Bridge / superstructure (right side) -->
+              <rect x="285" y="20" width="35" height="30" fill="#14110b" stroke="#d4a574" stroke-width="1"/>
+              <rect x="290" y="25" width="25" height="6" fill="#d4a574" opacity="0.3"/>
+              <line x1="290" y1="32" x2="315" y2="32" stroke="#d4a574" stroke-width="0.4" opacity="0.5"/>
+              <!-- Funnel -->
+              <rect x="298" y="8" width="10" height="14" fill="#14110b" stroke="#d4a574" stroke-width="1"/>
+              <!-- RMEON on hull -->
+              <text x="170" y="62" font-family="Manrope" font-weight="800" font-size="11" fill="#d4a574" letter-spacing="2.5">RMEON</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     GLOBAL PRESENCE
+     ============================ -->
+<section class="section section-warm" id="presence">
+  <div class="container">
+    <div class="section-eyebrow">Global Presence</div>
+    <h2 class="section-title">Three cities. <em>One network.</em></h2>
+    <p class="section-sub">
+      RMEON is structured to follow the molecules. <strong>Tashkent is where operations live</strong> — close to the supply. <strong>Dubai is where the trading desk sits</strong> — at the world's commodity crossroads. <strong>The United States is where the capital flows</strong> — and where the parent holding is incorporated.
+    </p>
+
+    <div class="presence-grid reveal">
+      <div class="globe-wrap">
+        <!-- Globe with three lit nodes -->
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="globeBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1a1208" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#0a0805" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="nodeGlow">
+              <feGaussianBlur stdDeviation="3"/>
+              <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Globe glow bg -->
+          <circle cx="200" cy="200" r="180" fill="url(#globeBg)"/>
+
+          <!-- Outer sphere -->
+          <circle cx="200" cy="200" r="160" fill="none" stroke="#d4a574" stroke-width="1" opacity="0.4"/>
+
+          <!-- Latitude lines (ellipses) -->
+          <ellipse cx="200" cy="200" rx="160" ry="40" fill="none" stroke="#d4a574" stroke-width="0.5" opacity="0.35"/>
+          <ellipse cx="200" cy="200" rx="160" ry="80" fill="none" stroke="#d4a574" stroke-width="0.5" opacity="0.35"/>
+          <ellipse cx="200" cy="200" rx="160" ry="120" fill="none" stroke="#d4a574" stroke-width="0.5" opacity="0.35"/>
+
+          <!-- Longitude lines -->
+          <ellipse cx="200" cy="200" rx="40" ry="160" fill="none" stroke="#d4a574" stroke-width="0.5" opacity="0.35"/>
+          <ellipse cx="200" cy="200" rx="80" ry="160" fill="none" stroke="#d4a574" stroke-width="0.5" opacity="0.35"/>
+          <ellipse cx="200" cy="200" rx="120" ry="160" fill="none" stroke="#d4a574" stroke-width="0.5" opacity="0.35"/>
+
+          <!-- Node: Tashkent (top-right area, ~Central Asia) -->
+          <g transform="translate(258, 145)">
+            <circle r="14" fill="#d4a574" opacity="0.15"/>
+            <circle r="7" fill="#d4a574" opacity="0.3"/>
+            <circle r="3.5" fill="#e8c4a0" filter="url(#nodeGlow)"/>
+            <text x="18" y="4" font-family="JetBrains Mono" font-size="9" fill="#e8c4a0" letter-spacing="2">TASHKENT</text>
+          </g>
+
+          <!-- Node: Dubai (mid-right, ~Gulf) -->
+          <g transform="translate(238, 200)">
+            <circle r="14" fill="#d4a574" opacity="0.15"/>
+            <circle r="7" fill="#d4a574" opacity="0.3"/>
+            <circle r="3.5" fill="#e8c4a0" filter="url(#nodeGlow)"/>
+            <text x="18" y="4" font-family="JetBrains Mono" font-size="9" fill="#e8c4a0" letter-spacing="2">DUBAI</text>
+          </g>
+
+          <!-- Node: USA (left side) -->
+          <g transform="translate(122, 175)">
+            <circle r="14" fill="#d4a574" opacity="0.15"/>
+            <circle r="7" fill="#d4a574" opacity="0.3"/>
+            <circle r="3.5" fill="#e8c4a0" filter="url(#nodeGlow)"/>
+            <text x="-72" y="4" font-family="JetBrains Mono" font-size="9" fill="#e8c4a0" letter-spacing="2">UNITED STATES</text>
+          </g>
+
+          <!-- Connection lines (energy beams) -->
+          <path d="M 122 175 Q 180 100 258 145" fill="none" stroke="#d4a574" stroke-width="1" opacity="0.5" stroke-dasharray="3 4"/>
+          <path d="M 258 145 Q 260 180 238 200" fill="none" stroke="#d4a574" stroke-width="1" opacity="0.5" stroke-dasharray="3 4"/>
+          <path d="M 122 175 Q 180 210 238 200" fill="none" stroke="#d4a574" stroke-width="1" opacity="0.5" stroke-dasharray="3 4"/>
+        </svg>
+      </div>
+
+      <div class="offices">
+        <div class="office">
+          <div class="office-header">
+            <div class="office-city">Tashkent</div>
+            <div class="office-role">Operations</div>
+          </div>
+          <div class="office-coords">41°18′N · 69°16′E · Uzbekistan</div>
+          <div class="office-desc">Operational headquarters. Trading floor coverage of the Caspian, Central Asian, and Russian supply pools. The closest seat to the molecules.</div>
+        </div>
+        <div class="office">
+          <div class="office-header">
+            <div class="office-city">Dubai</div>
+            <div class="office-role">Trading Desk</div>
+          </div>
+          <div class="office-coords">25°16′N · 55°18′E · United Arab Emirates</div>
+          <div class="office-desc">Trading hub. The Gulf is where physical and paper meet. Charter relationships, banking, and most of our shipping logistics flow through DIFC.</div>
+        </div>
+        <div class="office">
+          <div class="office-header">
+            <div class="office-city">United States</div>
+            <div class="office-role">Holding</div>
+          </div>
+          <div class="office-coords">Delaware · United States of America</div>
+          <div class="office-desc">Parent holding company. Capital structure, investor relations, and the legal home of RMEON Energy Holding. The shareholders sit here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     THE TRANSITION (CYAN PALETTE)
+     ============================ -->
+<section class="section transition-section" id="transition">
+  <div class="container">
+    <div class="section-eyebrow future">The Transition</div>
+    <h2 class="section-title future">The molecules we trade today<br><em>fund the electrons we build tomorrow.</em></h2>
+    <p class="section-sub">
+      RMEON's commitment to renewables is not a marketing line. <strong>It is the structural reason the company exists.</strong> Every dollar of trading profit, every margin on a refined barrel, every storage rent — all of it compounds into the capital required to build solar, storage, and grid infrastructure across our operating geographies starting 2030.
+    </p>
+
+    <div class="transition-grid reveal">
+      <div class="transition-stat">
+        <div class="stat-block">
+          <div class="stat-num">2.4<span class="unit">GW</span></div>
+          <div>
+            <div class="stat-label">Renewables Target · 2035</div>
+            <div class="stat-desc">First solar generation portfolio across Central Asia and the Gulf. Utility-scale, grid-connected, with battery storage co-located.</div>
+          </div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">$1.8<span class="unit">B</span></div>
+          <div>
+            <div class="stat-label">Transition Capital · By 2030</div>
+            <div class="stat-desc">Committed reinvestment from trading and infrastructure cash flows. The hydrocarbon book is the balance sheet that finances the renewables build.</div>
+          </div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">2050</div>
+          <div>
+            <div class="stat-label">Full Portfolio Horizon</div>
+            <div class="stat-desc">By mid-century, RMEON expects to be a majority-renewables holding — with its hydrocarbon legacy operations either divested or transitioned to lower-carbon fuels.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solar farm illustration -->
+      <div style="aspect-ratio: 4/5; width: 100%; max-width: 440px; margin: 0 auto; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, #0e1014 0%, #07080a 100%); padding: 32px; display: flex; align-items: center; justify-content: center;">
+        <svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
+          <defs>
+            <linearGradient id="cyanGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#0080a8" stop-opacity="0.15"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Sun -->
+          <circle cx="280" cy="80" r="40" fill="url(#cyanGlow)"/>
+          <circle cx="280" cy="80" r="18" fill="#00d4ff" opacity="0.7"/>
+          <circle cx="280" cy="80" r="8" fill="#66e8ff"/>
+
+          <!-- Ground -->
+          <line x1="0" y1="360" x2="360" y2="360" stroke="#00d4ff" stroke-width="0.5" opacity="0.5"/>
+
+          <!-- Solar panel rows (3 rows of panels at perspective) -->
+          <!-- Front row -->
+          <g transform="translate(0, 280)">
+            <path d="M 10 80 L 60 30 L 130 30 L 80 80 Z" fill="url(#panelGrad)" stroke="#00d4ff" stroke-width="1"/>
+            <path d="M 140 80 L 190 30 L 260 30 L 210 80 Z" fill="url(#panelGrad)" stroke="#00d4ff" stroke-width="1"/>
+            <path d="M 270 80 L 320 30 L 360 30 L 360 80 Z" fill="url(#panelGrad)" stroke="#00d4ff" stroke-width="1"/>
+            <!-- Panel grid lines -->
+            <line x1="35" y1="55" x2="105" y2="55" stroke="#00d4ff" stroke-width="0.4" opacity="0.5"/>
+            <line x1="165" y1="55" x2="235" y2="55" stroke="#00d4ff" stroke-width="0.4" opacity="0.5"/>
+            <line x1="295" y1="55" x2="360" y2="55" stroke="#00d4ff" stroke-width="0.4" opacity="0.5"/>
+            <!-- Support legs -->
+            <line x1="40" y1="80" x2="45" y2="100" stroke="#00d4ff" stroke-width="0.75"/>
+            <line x1="100" y1="80" x2="105" y2="100" stroke="#00d4ff" stroke-width="0.75"/>
+            <line x1="170" y1="80" x2="175" y2="100" stroke="#00d4ff" stroke-width="0.75"/>
+            <line x1="230" y1="80" x2="235" y2="100" stroke="#00d4ff" stroke-width="0.75"/>
+            <line x1="300" y1="80" x2="305" y2="100" stroke="#00d4ff" stroke-width="0.75"/>
+          </g>
+
+          <!-- Middle row -->
+          <g transform="translate(30, 210) scale(0.85)" opacity="0.85">
+            <path d="M 10 80 L 60 30 L 130 30 L 80 80 Z" fill="url(#panelGrad)" stroke="#00d4ff" stroke-width="1"/>
+            <path d="M 140 80 L 190 30 L 260 30 L 210 80 Z" fill="url(#panelGrad)" stroke="#00d4ff" stroke-width="1"/>
+            <line x1="35" y1="55" x2="105" y2="55" stroke="#00d4ff" stroke-width="0.4" opacity="0.5"/>
+            <line x1="165" y1="55" x2="235" y2="55" stroke="#00d4ff" stroke-width="0.4" opacity="0.5"/>
+          </g>
+
+          <!-- Back row -->
+          <g transform="translate(60, 160) scale(0.65)" opacity="0.6">
+            <path d="M 10 80 L 60 30 L 130 30 L 80 80 Z" fill="url(#panelGrad)" stroke="#00d4ff" stroke-width="1"/>
+            <path d="M 140 80 L 190 30 L 260 30 L 210 80 Z" fill="url(#panelGrad)" stroke="#00d4ff" stroke-width="1"/>
+          </g>
+
+          <!-- Battery storage container in foreground -->
+          <g transform="translate(20, 380)">
+            <rect x="0" y="0" width="80" height="36" fill="#0e1014" stroke="#00d4ff" stroke-width="1"/>
+            <line x1="0" y1="12" x2="80" y2="12" stroke="#00d4ff" stroke-width="0.5" opacity="0.5"/>
+            <line x1="0" y1="24" x2="80" y2="24" stroke="#00d4ff" stroke-width="0.5" opacity="0.5"/>
+            <text x="40" y="22" font-family="Manrope" font-weight="700" font-size="9" fill="#00d4ff" text-anchor="middle" letter-spacing="1.5">RMEON</text>
+          </g>
+
+          <!-- Label -->
+          <text x="20" y="40" font-family="JetBrains Mono" font-size="10" fill="#00d4ff" letter-spacing="2">RMEON RENEWABLES · CONCEPT</text>
+        </svg>
+      </div>
+    </div>
+
+    <div style="margin-top: 80px; display: flex; gap: 16px; justify-content: center;">
+      <a href="#contact" class="btn btn-future btn-primary">Read the transition plan →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     LEADERSHIP
+     ============================ -->
+<section class="section section-warm" id="leadership">
+  <div class="container">
+    <div class="section-eyebrow">Leadership</div>
+    <h2 class="section-title">Two founders. <em>One eon.</em></h2>
+    <p class="section-sub">
+      RMEON is operated by its founders and a team of senior energy professionals across trading, operations, and infrastructure. The team is hiring across all geographies.
+    </p>
+
+    <div class="leadership-grid reveal">
+      <div class="leader-card">
+        <div class="leader-avatar">R</div>
+        <div class="leader-name">Founder · R</div>
+        <div class="leader-role">Co-Founder & Chairman</div>
+        <div class="leader-bio">Operations, infrastructure, and Central Asian supply chains. The strategic architect behind RMEON's vertical integration and regional presence. Two decades across physical energy.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">M</div>
+        <div class="leader-name">Founder · M</div>
+        <div class="leader-role">Co-Founder & Chief Executive</div>
+        <div class="leader-bio">Trading, capital structure, and renewables strategy. Leads the holding's commercial direction and the energy-transition roadmap from hydrocarbons into solar and storage.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     PRESS / NEWS
+     ============================ -->
+<section class="section section-warm" id="press">
+  <div class="container">
+    <div class="section-eyebrow">Press & News</div>
+    <h2 class="section-title">In the <em>field.</em></h2>
+
+    <div class="press-grid reveal">
+      <div class="press-card">
+        <div class="press-date">2026 · Q2 · Founding</div>
+        <div class="press-title">RMEON announces formation, headquartered in the United States with operations across Central Asia.</div>
+        <div class="press-excerpt">The new global energy holding launches with a mandate to integrate physical commodity trading, storage, distribution, and fleet — and to channel cash flows into renewables infrastructure starting 2030.</div>
+      </div>
+      <div class="press-card">
+        <div class="press-date">2026 · Q3 · Operations</div>
+        <div class="press-title">First trading desk goes live in Dubai's DIFC. Charter relationships open with three tier-one shipowners.</div>
+        <div class="press-excerpt">The Dubai trading desk commences operations across crude, refined products, and natural gas markets, with banking lines secured through tier-one institutions.</div>
+      </div>
+      <div class="press-card">
+        <div class="press-date">2026 · Q4 · Strategy</div>
+        <div class="press-title">RMEON publishes its 2030 transition roadmap. Renewables capital plan: $1.8B by 2030.</div>
+        <div class="press-excerpt">The company commits a published reinvestment trajectory from hydrocarbon cash flows into utility-scale solar and battery storage across operating geographies.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     CAREERS
+     ============================ -->
+<section class="section careers" id="careers">
+  <div class="container">
+    <div class="section-eyebrow" style="justify-content: center;">Careers</div>
+    <h2 class="section-title">Build the eon <em>with us.</em></h2>
+    <p class="section-sub">
+      RMEON is hiring across trading, operations, infrastructure, and renewables development. We back judgment over credentials, and we move people across geographies as the business demands. <strong>If you trade physical energy or build energy assets — talk to us.</strong>
+    </p>
+    <div class="careers-tags">
+      <span class="career-tag">Crude trader</span>
+      <span class="career-tag">Products trader</span>
+      <span class="career-tag">Operations</span>
+      <span class="career-tag">Chartering</span>
+      <span class="career-tag">Renewables Development</span>
+      <span class="career-tag">Finance · Risk</span>
+      <span class="career-tag">Legal</span>
+      <span class="career-tag">Engineering</span>
+    </div>
+    <a href="mailto:careers@rmeon.com" class="btn btn-primary">careers@rmeon.com →</a>
+  </div>
+</section>
+
+<!-- ============================
+     CONTACT
+     ============================ -->
+<section class="section section-warm" id="contact">
+  <div class="container">
+    <div class="section-eyebrow">Contact</div>
+    <h2 class="section-title">Reach <em>the desk.</em></h2>
+
+    <div class="contact-grid reveal">
+      <div class="contact-card">
+        <h3>Investor Relations</h3>
+        <div class="role">United States · Holding</div>
+        <div class="desc">For institutional inquiries, capital structure questions, and engagement with the parent holding company. Routed directly to the executive team.</div>
+        <a href="mailto:ir@rmeon.com" class="contact-link">ir@rmeon.com</a>
+      </div>
+      <div class="contact-card">
+        <h3>Trading Desk</h3>
+        <div class="role">Dubai · DIFC</div>
+        <div class="desc">Counterparty inquiries, spot and term offers, chartering, and clearing relationships. The trading desk operates 24/5 across all markets.</div>
+        <a href="mailto:trading@rmeon.com" class="contact-link">trading@rmeon.com</a>
+      </div>
+      <div class="contact-card">
+        <h3>Operations</h3>
+        <div class="role">Tashkent · Uzbekistan</div>
+        <div class="desc">Logistics, storage, fleet, and supply-chain. Tashkent runs the operational nervous system of RMEON across Central Asia and the Caspian.</div>
+        <a href="mailto:ops@rmeon.com" class="contact-link">ops@rmeon.com</a>
+      </div>
+      <div class="contact-card">
+        <h3>Press · Media</h3>
+        <div class="role">Global</div>
+        <div class="desc">Media inquiries, press releases, and interview requests. We aim to respond within one business day.</div>
+        <a href="mailto:press@rmeon.com" class="contact-link">press@rmeon.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     FOOTER
+     ============================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">
+          <span>RME</span>
+          <span class="o-disc"></span>
+          <span>N</span>
+        </a>
+        <p>A global energy holding company. Powering the next eon of energy through physical commodity trading, infrastructure, and renewables. Headquartered in the United States.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#what-we-do">What we do</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#press">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Offices</h4>
+        <ul>
+          <li><a href="#presence">Tashkent</a></li>
+          <li><a href="#presence">Dubai</a></li>
+          <li><a href="#presence">United States</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:ir@rmeon.com">Investor Relations</a></li>
+          <li><a href="mailto:trading@rmeon.com">Trading Desk</a></li>
+          <li><a href="mailto:careers@rmeon.com">Careers</a></li>
+          <li><a href="mailto:press@rmeon.com">Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© MMXXVI RMEON HOLDING · All rights reserved</div>
+      <div>Powering the next eon.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav background on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 24) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on scroll (Intersection Observer)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  // Hero ticker — subtle live-style flicker on values (cosmetic only, no real data)
+  const tickerItems = document.querySelectorAll('.ticker-value');
+  setInterval(() => {
+    tickerItems.forEach((el) => {
+      el.style.opacity = '0.7';
+      setTimeout(() => { el.style.opacity = '1'; }, 120);
+    });
+  }, 4200);
+</script>
+
+</body>
+</html>
